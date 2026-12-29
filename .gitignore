@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+**/.openfilm/
+project/travel-10-photos.mp4
+project/travel-10-photos-720p.mp4
+project/assets/travel-bgm.wav
+project/assets/demo-bgm.wav
+project/assets/demo-voice.wav
+project-2026-annual/assets/audio/cloud_preview_55_1s.wav
+project-2026-annual/assets/clips/*.mp4
+project-2026-annual/assets/fonts/*.ttf
+project-2026-annual/assets/fonts/*.otf

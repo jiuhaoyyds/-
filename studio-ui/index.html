@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenFilm 可视化剪辑效果选择器 — 专业深色剪辑工作台</title>
+  <meta name="description" content="基于 OpenFilm 工作流的可视化剪辑效果选择器，支持 30 种动态循环效果预览、实时参数调节、多效果组合预览、个人审美库与一键应用到 OpenFilm 时间线。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f59e0b'/><text x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='800' font-size='14' fill='%230b0d11'>OF</text></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">OF</div>
+      <h1 class="brand-title">OpenFilm 效果选择器</h1>
+      <span class="brand-meta" id="project-meta">project/film.html · 1920×1080</span>
+    </div>
+
+    <div class="command-bar">
+      <span class="command-prefix">CMD</span>
+      <input
+        id="command-input"
+        class="command-input"
+        type="text"
+        placeholder="输入快捷指令，如：字幕S02，转场T03，镜头C01，力度2。"
+        value="字幕S02，转场T03，镜头C01，力度2。"
+        aria-label="快捷效果指令"
+      >
+      <button id="btn-parse-cmd" class="btn btn-sm" type="button">解析预览</button>
+      <button id="btn-run-cmd" class="btn btn-primary btn-sm" type="button">一键应用</button>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="segmented" role="group" aria-label="预览素材切换">
+        <button id="btn-footage-demo" type="button" class="active">自制示例素材</button>
+        <button id="btn-footage-photos" type="button">实拍照片</button>
+      </div>
+      <button id="btn-inspect-film" class="btn" type="button">查看 film.html</button>
+      <button id="btn-openfilm-look" class="btn btn-cyan" type="button">OpenFilm 出图校验</button>
+    </div>
+  </header>
+
+  <main class="workbench">
+    <!-- LEFT SIDEBAR: Categories, Combo Stack & Personal Aesthetic Library -->
+    <aside class="sidebar-left" aria-label="效果分类与个人审美库">
+      <section>
+        <div class="section-label">
+          <span>效果分类</span>
+          <span id="total-effect-count">30</span>
+        </div>
+        <nav class="nav-list" id="category-nav"></nav>
+      </section>
+
+      <section>
+        <div class="section-label">
+          <span>当前组合预览</span>
+          <button id="btn-clear-combo" class="btn btn-ghost btn-sm" type="button">清空</button>
+        </div>
+        <div class="combo-stack-box">
+          <div id="combo-chips" class="chip-list"></div>
+          <div id="combo-command-text" class="command-preview-code">未选择效果</div>
+          <div style="display:flex; gap:6px;">
+            <button id="btn-copy-cmd" class="btn btn-sm" style="flex:1;" type="button">复制短指令</button>
+            <button id="btn-save-combo" class="btn btn-sm" style="flex:1;" type="button">存为常用</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label">
+          <span>我的个人审美库</span>
+          <span style="font-family:var(--font-mono); font-size:10px; color:var(--accent-amber);">SYNCED</span>
+        </div>
+        <div class="profile-box">
+          <div class="profile-stats" id="profile-stats"></div>
+          <div style="font-size:11px; color:var(--text-secondary);" id="profile-notes"></div>
+          <div class="section-label" style="padding:0; margin:4px 0 2px;">常用组合预设</div>
+          <div id="saved-combos-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER WORKSPACE: Combo Monitor + Search + 30 Looping Effect Cards -->
+    <section class="center-stage" aria-label="动态预览与效果卡片">
+      <div class="monitor-panel">
+        <div class="monitor-viewport">
+          <canvas id="combo-canvas" width="640" height="360"></canvas>
+          <div class="monitor-overlay-badge" id="monitor-badge">组合预览 · 0 个效果</div>
+        </div>
+        <div class="monitor-controls">
+          <div class="monitor-header">
+            <div>
+              <h2 class="monitor-title">多效果组合实时监视器</h2>
+              <p class="monitor-sub">与 OpenFilm 实际渲染共用同一套确定性 <code>frame(t)</code> 引擎，4.5s 处为镜头切点。</p>
+            </div>
+            <select id="target-clip-select" class="select-input" style="width:auto;" aria-label="目标片段">
+              <option value="shot-1">作用于镜头 1 (shot-1)</option>
+              <option value="shot-2">作用于镜头 2 (shot-2)</option>
+              <option value="shot-3">作用于镜头 3 (shot-3)</option>
+            </select>
+          </div>
+
+          <div class="timeline-bar">
+            <button id="btn-play-toggle" class="btn btn-sm" type="button">暂停</button>
+            <input id="combo-scrubber" class="timeline-scrubber" type="range" min="0" max="9" step="0.02" value="0" aria-label="组合时间轴进度">
+            <span id="combo-timecode" class="timecode">00:00.00 / 09.00</span>
+          </div>
+
+          <div class="monitor-actions">
+            <button id="btn-apply-combo" class="btn btn-primary" type="button">应用当前组合到 OpenFilm</button>
+            <button id="btn-audition-combo" class="btn" type="button">试听音频效果</button>
+          </div>
+
+          <div id="apply-status" class="apply-status" role="status"></div>
+        </div>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="search-box">
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="搜索编号 (S02/C01/T03)、中文名称、用途或适用场景..."
+            aria-label="搜索效果"
+          >
+        </div>
+        <div class="filter-pills" id="support-filters">
+          <button class="pill-btn active" data-support="all" type="button">全部状态</button>
+          <button class="pill-btn" data-support="native" type="button">原生支持</button>
+          <button class="pill-btn" data-support="page" type="button">页面封装</button>
+          <button class="pill-btn" data-support="partial" type="button">条件支持</button>
+        </div>
+        <span class="result-count" id="result-count">显示 30 / 30 种效果</span>
+      </div>
+
+      <div id="effects-grid" class="effects-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- RIGHT PANEL: Live Parameter Inspector & Feedback Log -->
+    <aside class="inspector-right" aria-label="效果参数调整面板">
+      <div class="inspector-head" id="inspector-head"></div>
+
+      <div class="params-form" id="params-form"></div>
+
+      <div class="inspector-actions">
+        <button id="btn-apply-single" class="btn btn-primary" type="button">应用此效果到 OpenFilm</button>
+        <div class="inspector-actions-row">
+          <button id="btn-save-preset" class="btn" type="button">保存常用参数</button>
+          <button id="btn-reset-preset" class="btn" type="button">恢复默认</button>
+        </div>
+        <button id="btn-audition-single" class="btn btn-cyan" style="display:none;" type="button">试听当前音频参数</button>
+      </div>
+
+      <div class="feedback-box">
+        <div class="section-label" style="padding:0; margin:0;">
+          <span>修改反馈与审美笔记</span>
+          <span id="feedback-count" style="font-family:var(--font-mono);">0</span>
+        </div>
+        <textarea
+          id="feedback-input"
+          class="feedback-textarea"
+          rows="2"
+          placeholder="记录你对这个效果的偏好，例如：力度 2 最自然，颜色偏暖金..."
+        ></textarea>
+        <button id="btn-save-feedback" class="btn btn-sm" type="button">记录反馈到审美库</button>
+        <div id="feedback-list" class="feedback-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- INSPECT MODAL (film.html & OpenFilm real look frame) -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong id="modal-title">OpenFilm 项目检查</strong>
+        <button id="btn-close-modal" class="btn btn-sm" type="button">关闭</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

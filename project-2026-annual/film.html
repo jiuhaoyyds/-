@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<style>
+  .shot { object-fit: cover; }
+  @keyframes subtle-push { from { scale: 1; } to { scale: 1.07; } }
+</style>
+</head>
+<body>
+<section data-track-role="overlays">
+  <iframe id="ov-s01_intro" src="scenes/s01_intro.html#t=0,2.800" at="0.000" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s02_snow_stars" src="scenes/s02_snow_stars.html#t=0,2.700" at="2.800" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s03_polaroid_sea" src="scenes/s03_polaroid_sea.html#t=0,3.200" at="5.500" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s04_persona_outfit" src="scenes/s04_persona_outfit.html#t=0,7.900" at="8.700" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s05_drift_raft" src="scenes/s05_drift_raft.html#t=0,5.470" at="16.600" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s06_jump_underwater" src="scenes/s06_jump_underwater.html#t=0,5.960" at="22.070" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s07_part2_world" src="scenes/s07_part2_world.html#t=0,13.170" at="28.030" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s08_finale" src="scenes/s08_finale.html#t=0,13.900" at="41.200" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+</section>
+<section data-track-role="footage">
+  <video id="c01-hada" src="assets/clips/s01_hada.mp4#t=2.35,4.2" at="0.000" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px" overrides='[{"fade":[0.35,0]}]'></video>
+  <video id="c02-sign" src="assets/clips/s01_sign.mp4#t=12.75,13.7" at="1.850" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c03-snow" src="assets/clips/s02_snow_red.mp4#t=8.35,11.05" at="2.800" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c04-wall-bg" src="assets/clips/s03_station_bg.mp4#t=0,1.75" at="5.500" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px; --fx-blur: 14px; filter: blur(var(--fx-blur, 0px)) brightness(0.52)"></video>
+  <video id="c05-swing" src="assets/clips/s03_swing.mp4#t=0,1.45" at="7.250" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c06-yacht" src="assets/clips/s04_yacht.mp4#t=0,1.4" at="8.700" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c07-archery" src="assets/clips/s04_archery.mp4#t=0,2" at="10.100" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c08-dance" src="assets/clips/s04_dance.mp4#t=8.8,10.6" at="12.100" muted class="shot" style="left: -140px; top: 0px; width: 2200px; height: 1260px; object-position: center 0%"></video>
+  <video id="c09-hand-wipe" src="assets/clips/s04_outfit_wipe.mp4#t=3.55,4.75" at="13.900" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c10-turn-1" src="assets/clips/s04_turn_combo.mp4#t=0,1.5" at="15.100" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c11-bmw-1" src="assets/clips/s05_bmw_1.mp4#t=43.2,45.2" at="16.600" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c12-bmw-2" src="assets/clips/s05_bmw_2.mp4#t=46.2,48.2" at="18.600" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c13-raft" src="assets/clips/s05_rafting.mp4#t=5.8,7.27" at="20.600" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c14-jump" src="assets/clips/s06_boat_jump.mp4#t=12.6,14.264" at="22.070" speed="0.64" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c15-splash" src="assets/clips/s06_splash.mp4#t=0.85,1.55" at="24.670" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c16-bubbles" src="assets/clips/s06_bubbles.mp4#t=15.53,17.03" at="25.370" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c17-flowers" src="assets/clips/s06_flowers.mp4#t=0,1.16" at="26.870" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c18-transit" src="assets/clips/s07_transit.mp4#t=0,3.17" at="28.030" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c19-pyramid" src="assets/clips/s07_pyramid.mp4#t=0,1.6" at="31.200" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c20-temple" src="assets/clips/s07_temple.mp4#t=0,1.5" at="32.800" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c21-redsea" src="assets/clips/s07_redsea.mp4#t=0,1.8" at="34.300" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c22-city" src="assets/clips/s07_city.mp4#t=0,1.8" at="36.100" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c23-desert-sun" src="assets/clips/s07_desert_sun.mp4#t=16.5,18.65" at="37.900" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c24-rapid-burst" src="assets/clips/s07_rapid_burst.mp4#t=0,1.15" at="40.050" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c25-sunrise" src="assets/clips/s08_sunrise.mp4#t=156.24,158.688" at="41.200" speed="0.72" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c26-sahara" src="assets/clips/s08_sahara_walk.mp4#t=8.5,10.796" at="44.600" speed="0.82" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c27-climax-beats" src="assets/clips/s08_climax_beats.mp4#t=0,5.1" at="47.400" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c28-glove" src="assets/clips/s08_glove_wipe.mp4#t=7.58,8.58" at="52.500" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></video>
+  <video id="c29-wings" src="assets/clips/s08_wings_finale.mp4#t=11.46,13.06" at="53.500" muted class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px" overrides='[{"fade":[0,0.25]}]'></video>
+</section>
+<section data-track-role="music">
+  <audio id="music-master" data-sound-role="music" src="assets/audio/music_master.mp3#t=0,55.1" at="0" volume="0.95"></audio>
+</section>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "version": "1.0.0",
+  "owner": "我的个人审美库",
+  "updatedAt": "2026-12-29T09:24:32.225Z",
+  "favorites": [
+    "S02",
+    "C01",
+    "T03",
+    "V01"
+  ],
+  "savedPresets": {
+    "S02": {
+      "intensity": 4,
+      "duration": 3.2,
+      "startTime": 0.4,
+      "speed": 1,
+      "direction": "up",
+      "easing": "spring",
+      "color": "#f59e0b",
+      "opacity": 1,
+      "text": "海拔 5175 米 · 登顶瞬间",
+      "keyword": "5175 米"
+    },
+    "C01": {
+      "intensity": 2,
+      "duration": 4.5,
+      "startTime": 0,
+      "speed": 1,
+      "direction": "in",
+      "easing": "ease-in-out",
+      "opacity": 1
+    },
+    "T03": {
+      "intensity": 2,
+      "duration": 0.85,
+      "startTime": 4,
+      "speed": 1,
+      "direction": "right",
+      "easing": "expo-out",
+      "color": "#f59e0b",
+      "opacity": 1
+    }
+  },
+  "combos": [
+    {
+      "id": "combo-vlog-clean",
+      "name": "克制质感 Vlog 默认方案",
+      "command": "字幕S02，转场T03，镜头C01，力度2。",
+      "effects": [
+        {
+          "id": "S02",
+          "params": {
+            "intensity": 2
+          }
+        },
+        {
+          "id": "T03",
+          "params": {
+            "intensity": 2
+          }
+        },
+        {
+          "id": "C01",
+          "params": {
+            "intensity": 2
+          }
+        }
+      ],
+      "createdAt": "2026-12-29T08:50:00.000Z"
+    }
+  ],
+  "feedbackLog": [
+    {
+      "id": "fb-init-1",
+      "effectId": "C01",
+      "note": "推进幅度保持在力度2最自然，画面稳重不晕眩",
+      "timestamp": "2026-12-29T08:50:00.000Z"
+    },
+    {
+      "id": "fb-1798536272221",
+      "effectId": "S02",
+      "note": "测试反馈：弹性幅度很顺眼",
+      "timestamp": "2026-12-29T09:24:32.221Z"
+    }
+  ],
+  "styleSummary": {
+    "preferredIntensity": 3,
+    "preferredEasing": "spring",
+    "accentColor": "#f59e0b",
+    "favoriteCount": 4,
+    "savedPresetCount": 3,
+    "notes": "偏好克制流畅的镜头运动与重点突出的现代字幕节奏"
+  }
+}

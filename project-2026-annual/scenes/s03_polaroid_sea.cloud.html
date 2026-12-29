@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: transparent;
+  }
+  #scene-root {
+    position: relative; width: 100%; height: 100%;
+  }
+  #fx-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  }
+  .letterbox {
+    position: absolute; left: 0; right: 0; background: #040507; z-index: 20;
+  }
+  .letterbox-top { top: 0; }
+  .letterbox-bottom { bottom: 0; }
+  .polaroid-card {
+    position: absolute; margin: 0; padding: 14px 14px 44px;
+    background: #fffcec; border-radius: 4px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52), 0 4px 12px rgba(0, 0, 0, 0.28);
+    z-index: 12;
+  }
+  .polaroid-card img {
+    display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px;
+  }
+  .lyric {
+    position: absolute; z-index: 30; white-space: nowrap;
+    line-height: 1.15; letter-spacing: 0.04em;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.78), 0 1px 4px rgba(0, 0, 0, 0.92);
+  }
+  .font-hand {
+    font-family: 'QiGongXingKai', 'STKaiti', 'KaiTi', 'Noto Serif SC', serif;
+    font-weight: 700;
+  }
+  .font-serif {
+    font-family: 'SourceHanSerifCN', 'Noto Serif SC', 'Songti SC', serif;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+  }
+  .vertical {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 0.22em;
+  }
+  .chalk-glow {
+    filter: drop-shadow(0 0 26px rgba(255, 240, 178, 0.58)) drop-shadow(0 6px 24px rgba(0, 0, 0, 0.82));
+  }
+</style>
+</head>
+<body>
+<div id="scene-root">
+  <canvas id="fx-canvas" width="1920" height="1080"></canvas>
+</div>
+<script type="module">
+import { CHAPTERS } from '../config.js';
+import { mountOpenFilmChapter } from './shared-scene.js';
+const chapter = CHAPTERS.find((c) => c.id === 's03_polaroid_sea');
+mountOpenFilmChapter(chapter, { useCloudFallback: true });
+</script>
+</body>
+</html>

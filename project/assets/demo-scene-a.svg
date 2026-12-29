@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1526"/>
+      <stop offset="48%" stop-color="#193354"/>
+      <stop offset="82%" stop-color="#3a5d7c"/>
+      <stop offset="100%" stop-color="#d8925a"/>
+    </linearGradient>
+    <radialGradient id="sunA" cx="68%" cy="62%" r="34%">
+      <stop offset="0%" stop-color="#fff4d2" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#f6ae5c" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#f6ae5c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22344d"/>
+      <stop offset="100%" stop-color="#0e1726"/>
+    </linearGradient>
+    <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#152236"/>
+      <stop offset="100%" stop-color="#080d16"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#skyA)"/>
+  <rect width="1280" height="720" fill="url(#sunA)"/>
+  <circle cx="870" cy="442" r="56" fill="#fff7e2" opacity="0.9"/>
+  <path d="M0 540 L210 340 L370 430 L580 230 L785 415 L970 300 L1280 495 L1280 720 L0 720 Z" fill="url(#mtn1)"/>
+  <path d="M580 230 L640 288 L592 315 L558 292 Z" fill="#e8eef7" opacity="0.72"/>
+  <path d="M970 300 L1028 338 L980 356 L944 334 Z" fill="#f7dec2" opacity="0.55"/>
+  <path d="M0 610 L180 465 L410 560 L660 410 L895 545 L1120 450 L1280 540 L1280 720 L0 720 Z" fill="url(#mtn2)"/>
+  <g opacity="0.88" transform="translate(640, 422)">
+    <rect x="-4" y="-92" width="8" height="92" rx="3" fill="#e2e8f0"/>
+    <path d="M4 -88 L64 -68 L4 -48 Z" fill="#f59e0b"/>
+  </g>
+</svg>

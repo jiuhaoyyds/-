@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<style>
+  .shot { object-fit: cover; }
+  /* C01 Slow Push In (Intensity 2) */
+  @keyframes fx-c01 { from { scale: 1; } to { scale: 1.095; } }
+  /* C02 Slow Pull Out (Intensity 2) */
+  @keyframes fx-c02 { from { scale: 1.095; } to { scale: 1; } }
+  /* C03 Horizontal Pan (Intensity 2) */
+  @keyframes fx-c03 { from { scale: 1.1; translate: -52px 0; } to { scale: 1.1; translate: 52px 0; } }
+  /* C04 Punch-In Zoom (Intensity 2) */
+  @keyframes fx-c04 { from { scale: 1; translate: 0 0; } to { scale: 1.16; translate: 0 -22px; } }
+  /* T02 Whip Blur Slide */
+  @keyframes fx-t02-in { 0% { translate: 100vw 0; --fx-blur: 10px; } 100% { translate: 0 0; --fx-blur: 0px; } }
+  /* T03 Mask Wipe Reveal */
+  @keyframes fx-t03-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0% 0 0); } }
+  /* T04 Zoom Through Transition */
+  @keyframes fx-t04-in { 0% { scale: 0.82; opacity: 0; --fx-blur: 9px; } 100% { scale: 1; opacity: 1; --fx-blur: 0px; } }
+</style>
+</head>
+<body>
+<section data-track-role="subtitles">
+  <iframe id="ov-s05-intro" src="effects/reel-s05-intro.html#t=0,2.70" at="0.30" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s02-summit" src="effects/reel-s02-summit.html#t=0,2.80" at="3.40" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s04-pyramid" src="effects/reel-s04-pyramid.html#t=0,2.70" at="9.85" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s03-moto" src="effects/reel-s03-moto.html#t=0,2.70" at="13.05" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s01-sea" src="effects/reel-s01-sea.html#t=0,2.75" at="19.45" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s04-sunset" src="effects/reel-s04-sunset.html#t=0,2.70" at="22.70" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s02-oasis" src="effects/reel-s02-oasis.html#t=0,2.70" at="25.90" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-s05-outro" src="effects/reel-s05-outro.html#t=0,2.80" at="29.10" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+</section>
+<section data-track-role="infographics">
+  <iframe id="ov-i01-alt" src="effects/reel-i01-alt.html#t=0,2.70" at="3.50" style="left: 24px; top: 52px; width: 840px; height: 472px"></iframe>
+  <iframe id="ov-i02-egypt" src="effects/reel-i02-egypt.html#t=0,2.70" at="6.70" style="left: 24px; top: 52px; width: 840px; height: 472px"></iframe>
+  <iframe id="ov-i02-sea" src="effects/reel-i02-sea.html#t=0,2.70" at="16.30" style="left: 24px; top: 52px; width: 840px; height: 472px"></iframe>
+</section>
+<section data-track-role="vfx-particles">
+  <iframe id="ov-v05-snow" src="effects/reel-v05-snow.html#t=0,6.40" at="0.00" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-v05-gold" src="effects/reel-v05-gold.html#t=0,3.20" at="28.80" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+</section>
+<section data-track-role="vfx-atmosphere">
+  <iframe id="ov-v01-sunset" src="effects/reel-v01-sunset.html#t=0,6.40" at="22.40" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+  <iframe id="ov-v02-finale" src="effects/reel-v02-finale.html#t=0,3.20" at="28.80" style="left: 0px; top: 0px; width: 1920px; height: 1080px"></iframe>
+</section>
+<section data-track-role="transitions">
+  <img id="shot-02-in" data-link="shot-02" src="assets/photos/photo-1.jpg#t=0,0.55" at="2.65" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center" overrides='[{"fade":[0.55,0]}]'>
+  <img id="shot-03-wipe" src="assets/photos/photo-3.jpg#t=0,0.60" at="5.8" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center; animation: fx-t03-wipe 0.60s cubic-bezier(0.16, 1, 0.3, 1) both">
+  <img id="shot-04-slide" src="assets/photos/photo-4.jpg#t=0,0.45" at="9.15" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center; filter: blur(var(--fx-blur, 0px)); animation: fx-t02-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both">
+  <img id="shot-05-zoom" src="assets/photos/photo-5.jpg#t=0,0.50" at="12.3" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center; filter: blur(var(--fx-blur, 0px)); animation: fx-t04-in 0.50s cubic-bezier(0.16, 1, 0.3, 1) both">
+  <img id="shot-06-wipe" src="assets/photos/photo-7.jpg#t=0,0.60" at="15.4" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center; animation: fx-t03-wipe 0.60s cubic-bezier(0.16, 1, 0.3, 1) both">
+  <img id="shot-07-in" data-link="shot-07" src="assets/photos/photo-8.jpg#t=0,0.55" at="18.65" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center" overrides='[{"fade":[0.55,0]}]'>
+  <img id="shot-08-in" data-link="shot-08" src="assets/photos/photo-6.jpg#t=0,0.55" at="21.85" class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px; object-position: center 42%" overrides='[{"fade":[0.55,0]}]'>
+  <img id="shot-09-wipe" src="assets/photos/photo-10.jpg#t=0,0.60" at="25" class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px; object-position: center 40%; animation: fx-t03-wipe 0.60s cubic-bezier(0.16, 1, 0.3, 1) both">
+  <img id="shot-10-in" data-link="shot-10" src="assets/photos/photo-9.jpg#t=0,0.55" at="28.25" class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px; object-position: center 18%" overrides='[{"fade":[0.55,0]}]'>
+</section>
+<section data-track-role="footage">
+  <img id="shot-01" src="assets/photos/photo-2.jpg#t=0,3.20" at="0.00" class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px; object-position: center 32%; animation: fx-c01 3.20s cubic-bezier(0.42, 0, 0.58, 1) both" overrides='[{"fade":[0.5,0]}]'>
+  <img id="shot-02" data-link="shot-02" src="assets/photos/photo-1.jpg#t=0,3.20" at="3.20" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center; animation: fx-c01 3.20s cubic-bezier(0.42, 0, 0.58, 1) both">
+  <img id="shot-03" src="assets/photos/photo-3.jpg#t=0,3.20" at="6.40" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center; animation: fx-c02 3.20s cubic-bezier(0, 0, 0.58, 1) both">
+  <img id="shot-04" src="assets/photos/photo-4.jpg#t=0,3.20" at="9.60" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center; animation: fx-c04 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both">
+  <img id="shot-05" src="assets/photos/photo-5.jpg#t=0,3.20" at="12.80" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center; animation: fx-c01 3.20s cubic-bezier(0.42, 0, 0.58, 1) both">
+  <img id="shot-06" src="assets/photos/photo-7.jpg#t=0,3.20" at="16.00" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center; animation: fx-c03 3.20s cubic-bezier(0.42, 0, 0.58, 1) both">
+  <img id="shot-07" data-link="shot-07" src="assets/photos/photo-8.jpg#t=0,3.20" at="19.20" class="shot" style="left: 555px; top: 0px; width: 810px; height: 1080px; --of-fill: blur 72; object-position: center center; animation: fx-c02 3.20s cubic-bezier(0, 0, 0.58, 1) both">
+  <img id="shot-08" data-link="shot-08" src="assets/photos/photo-6.jpg#t=0,3.20" at="22.40" class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px; object-position: center 42%; animation: fx-c01 3.20s cubic-bezier(0.42, 0, 0.58, 1) both">
+  <img id="shot-09" src="assets/photos/photo-10.jpg#t=0,3.20" at="25.60" class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px; object-position: center 40%; animation: fx-c03 3.20s cubic-bezier(0.42, 0, 0.58, 1) both">
+  <img id="shot-10" data-link="shot-10" src="assets/photos/photo-9.jpg#t=0,3.20" at="28.80" class="shot" style="left: 0px; top: 0px; width: 1920px; height: 1080px; object-position: center 18%; animation: fx-c02 3.20s cubic-bezier(0, 0, 0.58, 1) both" overrides='[{"fade":[0,0.8]}]'>
+</section>
+<section data-track-role="music">
+  <audio id="bgm-travel" src="assets/travel-bgm.wav#t=0,32" volume="1.33" overrides='[{"fade":[1.4,2.4]}]' data-sound-role="music"></audio>
+</section>
+<section data-track-role="sfx">
+  <audio id="sfx-ch2" src="assets/sfx-whoosh.wav#t=0,0.85" at="5.95" volume="0.892" overrides='[{"fade":[0.04,0.2]}]' data-sound-role="sfx"></audio>
+  <audio id="sfx-moto" src="assets/sfx-whoosh.wav#t=0,0.85" at="12.35" volume="0.941" overrides='[{"fade":[0.04,0.2]}]' data-sound-role="sfx"></audio>
+  <audio id="sfx-ch3" src="assets/sfx-whoosh.wav#t=0,0.85" at="15.55" volume="0.843" overrides='[{"fade":[0.04,0.2]}]' data-sound-role="sfx"></audio>
+  <audio id="sfx-ch4" src="assets/sfx-whoosh.wav#t=0,0.85" at="25.15" volume="0.892" overrides='[{"fade":[0.04,0.2]}]' data-sound-role="sfx"></audio>
+</section>
+</body>
+</html>

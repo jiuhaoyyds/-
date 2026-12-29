@@ -1,0 +1,89 @@
+{
+  "title": "山海行迹 · 十张旅行照片剪辑",
+  "duration": 32,
+  "resolution": "1920x1080",
+  "presetRecipe": "字幕S01/S02/S03/S04/S05，运镜C01/C02/C03/C04，转场T01/T02/T03/T04，特效V01/V02/V05，信息I01/I02，音频A01/A05，力度2。",
+  "shots": [
+    {
+      "id": "shot-01",
+      "src": "assets/photos/photo-2.jpg",
+      "at": 0,
+      "dur": 3.2,
+      "cam": "c01",
+      "transition": null
+    },
+    {
+      "id": "shot-02",
+      "src": "assets/photos/photo-1.jpg",
+      "at": 3.2,
+      "dur": 3.2,
+      "cam": "c01",
+      "transition": "T01"
+    },
+    {
+      "id": "shot-03",
+      "src": "assets/photos/photo-3.jpg",
+      "at": 6.4,
+      "dur": 3.2,
+      "cam": "c02",
+      "transition": "T03"
+    },
+    {
+      "id": "shot-04",
+      "src": "assets/photos/photo-4.jpg",
+      "at": 9.6,
+      "dur": 3.2,
+      "cam": "c04",
+      "transition": "T02"
+    },
+    {
+      "id": "shot-05",
+      "src": "assets/photos/photo-5.jpg",
+      "at": 12.8,
+      "dur": 3.2,
+      "cam": "c01",
+      "transition": "T04"
+    },
+    {
+      "id": "shot-06",
+      "src": "assets/photos/photo-7.jpg",
+      "at": 16,
+      "dur": 3.2,
+      "cam": "c03",
+      "transition": "T03"
+    },
+    {
+      "id": "shot-07",
+      "src": "assets/photos/photo-8.jpg",
+      "at": 19.2,
+      "dur": 3.2,
+      "cam": "c02",
+      "transition": "T01"
+    },
+    {
+      "id": "shot-08",
+      "src": "assets/photos/photo-6.jpg",
+      "at": 22.4,
+      "dur": 3.2,
+      "cam": "c01",
+      "transition": "T01"
+    },
+    {
+      "id": "shot-09",
+      "src": "assets/photos/photo-10.jpg",
+      "at": 25.6,
+      "dur": 3.2,
+      "cam": "c03",
+      "transition": "T03"
+    },
+    {
+      "id": "shot-10",
+      "src": "assets/photos/photo-9.jpg",
+      "at": 28.8,
+      "dur": 3.2,
+      "cam": "c02",
+      "transition": "T01"
+    }
+  ],
+  "updatedAt": "2026-12-29T10:09:22.869Z"
+}

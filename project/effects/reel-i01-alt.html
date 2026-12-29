@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script type="module">
+import { drawOverlayEffect } from './effect-runtime.js';
+
+const PRESET = {
+  "id": "I01",
+  "params": {
+    "intensity": 2,
+    "duration": 2.7,
+    "speed": 1,
+    "easing": "expo-out",
+    "color": "#f59e0b",
+    "opacity": 0.94,
+    "label": "萨武神山主峰海拔",
+    "value": "5175 m"
+  }
+};
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d', { willReadFrequently: false });
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(window.innerWidth * dpr));
+  const h = Math.max(1, Math.round(window.innerHeight * dpr));
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.film = {
+  duration: 2.700,
+  ready: document.fonts ? document.fonts.ready : Promise.resolve(),
+  frame(t) {
+    resize();
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+    drawOverlayEffect(ctx, PRESET.id, PRESET.params, t, w, h, { isCardPreview: true });
+  }
+};
+
+if (!window.filmHost) {
+  const t0 = performance.now();
+  const loop = () => {
+    const t = ((performance.now() - t0) / 1000) % window.film.duration;
+    window.film.frame(t);
+    requestAnimationFrame(loop);
+  };
+  Promise.resolve(window.film.ready).then(loop);
+}
+</script>
+</body>
+</html>

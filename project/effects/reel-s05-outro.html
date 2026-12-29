@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script type="module">
+import { drawOverlayEffect } from './effect-runtime.js';
+
+const PRESET = {
+  "id": "S05",
+  "params": {
+    "intensity": 2,
+    "duration": 2.8,
+    "speed": 1,
+    "easing": "ease-in-out",
+    "color": "#fef3c7",
+    "opacity": 1,
+    "text": "山海未尽 · 下一步仍在路上"
+  }
+};
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d', { willReadFrequently: false });
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(window.innerWidth * dpr));
+  const h = Math.max(1, Math.round(window.innerHeight * dpr));
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.film = {
+  duration: 2.800,
+  ready: document.fonts ? document.fonts.ready : Promise.resolve(),
+  frame(t) {
+    resize();
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+    drawOverlayEffect(ctx, PRESET.id, PRESET.params, t, w, h, { isCardPreview: true });
+  }
+};
+
+if (!window.filmHost) {
+  const t0 = performance.now();
+  const loop = () => {
+    const t = ((performance.now() - t0) / 1000) % window.film.duration;
+    window.film.frame(t);
+    requestAnimationFrame(loop);
+  };
+  Promise.resolve(window.film.ready).then(loop);
+}
+</script>
+</body>
+</html>
